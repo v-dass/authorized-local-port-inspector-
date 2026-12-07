@@ -1,0 +1,28 @@
+$ python port_inspector.py --target 127.0.0.1 --ports 3000,8000,8001,8002,8080 --timeout 0.3 --show-closed
+======================================================================
+  AUTHORIZED LOCAL PORT & SERVICE INSPECTOR (LOOPBACK-ONLY MODE)
+======================================================================
+  Timestamp       : 2026-12-07 14:28:32 UTC
+  Target Host     : 127.0.0.1 (Verified Loopback Guardrail)
+  Ports Inspected : 5
+  Socket Timeout  : 0.30s
+  Scan Duration   : 0.322s
+  Summary         : 3 OPEN | 0 CLOSED | 2 TIMEOUT
+----------------------------------------------------------------------
+  PORT     PROTOCOL   STATE      SERVICE                  LATENCY
+  ------   --------   --------   --------------------   ---------
+  3000     TCP        OPEN       Dev-Web-Server            1.27ms
+  8000     TCP        OPEN       HTTP-Alt                  0.99ms
+  8001     TCP        TIMEOUT    -                       300.46ms
+  8002     TCP        TIMEOUT    -                       315.72ms
+  8080     TCP        OPEN       HTTP-Proxy               21.24ms
+======================================================================
+[Exit Code: 0]
+
+$ python port_inspector.py --target 8.8.8.8 --ports 80,443
+Error: SECURITY GUARDRAIL BLOCKED: Target IP '8.8.8.8' is not '127.0.0.1'. Scanning external or non-loopback addresses is strictly prohibited.
+[Exit Code: 2]
+
+$ python port_inspector.py --target example.com --ports 80
+Error: SECURITY GUARDRAIL BLOCKED: External or unauthorized domain 'example.com' is prohibited. Only loopback target '127.0.0.1' (localhost) is allowed.
+[Exit Code: 2]
